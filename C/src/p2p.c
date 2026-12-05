@@ -1,17 +1,17 @@
 /*************************
 * WS: p2p
 * Author: Matan Shaked
-* Last update: 2/12/26
+* Last update: 5/12/26
 **************************/
 /********************************************************* Standard libraries */
 #include <stdlib.h> /*malloc, free*/
+#include <string.h>  /*strcpy*/
+#include <stdio.h>   /*fprintf, size_t, NULL, BUFSIZ*/
+#include <ctype.h>   /*tolower*/
 
 /******************************************************************* Header's */
 #include "p2p.h"
 
-/******************************************************************* Define's */
-/****************************************************************** Typedef's */
-/******************************************************************* Struct's */
 /********************************************** Helper functions declerations */
 void CircularRun(char* starting_point, char** runner, size_t capacity);
 
@@ -56,8 +56,8 @@ int LuckyGeneral(size_t generals)
 
         *killed_runner = 0;
         --alive_generals;
-
         sword_runner = killed_runner;
+
         while (0 == *sword_runner)
         {
             CircularRun(life_array, &sword_runner, generals);
@@ -69,14 +69,33 @@ int LuckyGeneral(size_t generals)
     return last_general_idx;
 }
 
+void PrintEnvVars(char** envp)
+{
+
+    while (NULL != *envp)
+    {
+        char buffer[BUFSIZ] = {0};
+        char* buffer_runner = buffer;
+        strcpy(buffer, *envp);  
+        
+        while ('\0' != *buffer_runner)
+        {
+            *buffer_runner = tolower(*buffer_runner);
+            ++buffer_runner;
+        }
+        
+        fprintf(stdout, "%s\n", buffer);
+        ++envp;
+    }
+}
+
 /*********************************************** Helper functions definitions */
 void CircularRun(char* starting_point, char** runner, size_t capacity)
 {
     if ((starting_point + (capacity - 1)) == *runner)
     {
         *runner = starting_point;
-    }
-    
+    }    
     else
     {
         ++(*runner);

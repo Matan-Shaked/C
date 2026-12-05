@@ -1,16 +1,12 @@
 /***********************
-* Last update: 2/12/26
+* Last update: 5/12/26
 ************************/
 #ifndef __P2P_H__
 #define __P2P_H__
 /********************************************************* Standard libraries */
 #include <stddef.h> /*size_t*/
-/******************************************************************* Header's */
-/****************************************************************** Typedef's */
-/******************************************************************* Struct's */ 
+
 /************************************************************** Main function */
-
-
 /*
 *   Function
 *   ********************
@@ -34,6 +30,24 @@
 */
 int LuckyGeneral(size_t generals);
 
-
+/*
+*   Function
+*   ********************
+*   Description:
+*   Program that copies all the environment variables into a new `char**` buffer 
+*   in lower case and prints them.
+*   
+*   Parameters:
+*       envp - pointer to array of strings the represent 
+*              the environment variables.
+*  
+*   Returns:
+*       none.
+*  
+*   Complexity:
+*   Time: O(n).
+*   Space: O(1).
+*/
+void PrintEnvVars(char** envp);
 
 #endif/************************************** End of __P2P_H__ */
